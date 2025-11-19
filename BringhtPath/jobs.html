@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs - BrightPath</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="brand-icon">✨</span> BrightPath
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mental-health.html">Mental Health</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="jobs.html">Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="training.html">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accessibility.html">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-gradient py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-primary mb-2">Inclusive Opportunities</h1>
+            <p class="lead text-muted">Find jobs specifically designed for people with disabilities</p>
+        </div>
+    </section>
+
+    <div class="container py-5">
+        <div class="row g-4">
+            <!-- Filters Sidebar -->
+            <div class="col-lg-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 100px;">
+                    <h5 class="fw-bold mb-4">Filters</h5>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-600 mb-3">Work Type</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="remote" value="remote" onchange="filterJobs()">
+                            <label class="form-check-label" for="remote">Remote</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hybrid" value="hybrid" onchange="filterJobs()">
+                            <label class="form-check-label" for="hybrid">Hybrid</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="onsite" value="onsite" onchange="filterJobs()">
+                            <label class="form-check-label" for="onsite">On-site</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-600 mb-3">Disability Support</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hearing" value="hearing" onchange="filterJobs()">
+                            <label class="form-check-label" for="hearing">Deaf/Hard of Hearing</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="vision" value="vision" onchange="filterJobs()">
+                            <label class="form-check-label" for="vision">Vision Impaired</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="mobility" value="mobility" onchange="filterJobs()">
+                            <label class="form-check-label" for="mobility">Mobility</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="neurodiversity" value="neurodiversity" onchange="filterJobs()">
+                            <label class="form-check-label" for="neurodiversity">Neurodiversity</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-600 mb-3">Salary Range</label>
+                        <input type="range" class="form-range" min="30" max="150" value="150" id="salaryRange" onchange="filterJobs()">
+                        <small class="text-muted">$<span id="salaryValue">150</span>k+</small>
+                    </div>
+
+                    <button class="btn btn-outline-secondary w-100 rounded-pill" onclick="resetFilters()">Reset Filters</button>
+                </div>
+            </div>
+
+            <!-- Jobs Listing -->
+            <div class="col-lg-9">
+                <div class="mb-4 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">Available Jobs (24)</h5>
+                    <select class="form-select form-select-sm" style="width: auto;">
+                        <option>Most Recent</option>
+                        <option>Most Relevant</option>
+                        <option>Salary: High to Low</option>
+                    </select>
+                </div>
+
+                <div id="jobsList" class="row g-4">
+                    <!-- Job Card 1 -->
+                    <div class="col-12 job-card" data-worktype="remote" data-disability="neurodiversity">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">UX Designer</h5>
+                                        <p class="text-muted small mb-0">TechCorp Design Studio</p>
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill">Neurodiversity Friendly</span>
+                                </div>
+                                <p class="card-text text-muted small mb-3">Design inclusive digital products with our diverse team.</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Remote</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">$80-120k</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Senior</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn btn-primary btn-sm rounded-pill">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Card 2 -->
+                    <div class="col-12 job-card" data-worktype="hybrid" data-disability="mobility">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Content Writer</h5>
+                                        <p class="text-muted small mb-0">Digital Marketing Agency</p>
+                                    </div>
+                                    <span class="badge bg-success rounded-pill">Wheelchair Accessible</span>
+                                </div>
+                                <p class="card-text text-muted small mb-3">Create engaging content for diverse audiences.</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Hybrid</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">$60-85k</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Mid-level</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn btn-primary btn-sm rounded-pill">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Card 3 -->
+                    <div class="col-12 job-card" data-worktype="remote" data-disability="hearing">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Data Analyst</h5>
+                                        <p class="text-muted small mb-0">Analytics Solutions Inc.</p>
+                                    </div>
+                                    <span class="badge bg-info rounded-pill">Sign Language Interpreters</span>
+                                </div>
+                                <p class="card-text text-muted small mb-3">Analyze data and drive business insights.</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Remote</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">$75-100k</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Mid-level</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn btn-primary btn-sm rounded-pill">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Card 4 -->
+                    <div class="col-12 job-card" data-worktype="onsite" data-disability="vision">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Customer Success Manager</h5>
+                                        <p class="text-muted small mb-0">SaaS Startup</p>
+                                    </div>
+                                    <span class="badge bg-warning rounded-pill">Screen Reader Ready</span>
+                                </div>
+                                <p class="card-text text-muted small mb-3">Build relationships and ensure customer success.</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">On-site</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">$70-95k</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Mid-level</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn btn-primary btn-sm rounded-pill">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Card 5 -->
+                    <div class="col-12 job-card" data-worktype="remote" data-disability="neurodiversity">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Software Developer</h5>
+                                        <p class="text-muted small mb-0">Tech Company</p>
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill">Autism-Certified Employer</span>
+                                </div>
+                                <p class="card-text text-muted small mb-3">Develop scalable software solutions.</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Remote</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">$90-130k</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="badge bg-light text-dark rounded-pill small">Mid-level</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn btn-primary btn-sm rounded-pill">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="row g-5 mb-5">
+                <!-- Brand & Mission -->
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">✨ BrightPath</h5>
+                    <p class="text-muted small mb-3">Memberdayakan kesehatan mental dan membuka peluang karir inklusif untuk semua orang.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Mental Health Resources -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">💙 Kesehatan Mental</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Wellness Check-in</a></li>
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Artikel & Tips</a></li>
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Chat Bot Wellness</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Support Groups</a></li>
+                    </ul>
+                </div>
+
+                <!-- Career & Opportunities -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">💼 Karir Inklusif</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="jobs.html" class="text-muted text-decoration-none small">Lowongan Kerja</a></li>
+                        <li><a href="training.html" class="text-muted text-decoration-none small">Training & Skills</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Mentorship</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Resume Builder</a></li>
+                    </ul>
+                </div>
+
+                <!-- Community & Support -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">🤝 Komunitas</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Forum Diskusi</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Success Stories</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Find Mentor</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Events & Webinars</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company & Support -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">ℹ️ Tentang Kami</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none small">Tentang BrightPath</a></li>
+                        <li><a href="accessibility.html" class="text-muted text-decoration-none small">Aksesibilitas</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Kontak Kami</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="bg-secondary">
+
+            <!-- Support Section -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-heart-pulse text-danger me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">Dukungan 24/7</h6>
+                            <p class="text-muted small mb-0">Kami siap membantu Anda kapan saja melalui chat, email, atau phone support.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-shield-check text-success me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">Data Aman & Privat</h6>
+                            <p class="text-muted small mb-0">Data kesehatan mental Anda dilindungi dengan enkripsi tingkat enterprise.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-universal-access text-info me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">100% Accessible</h6>
+                            <p class="text-muted small mb-0">Platform kami dirancang untuk semua orang dengan dukungan aksesibilitas penuh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="bg-secondary">
+
+            <!-- Legal & Bottom Info -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted small mb-0">&copy; 2025 BrightPath. Dibuat dengan 💙 untuk semua orang.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#" class="text-muted text-decoration-none small me-3">Kebijakan Privasi</a>
+                    <a href="#" class="text-muted text-decoration-none small me-3">Syarat Layanan</a>
+                    <a href="#" class="text-muted text-decoration-none small">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

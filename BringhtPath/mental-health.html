@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health - BrightPath</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="brand-icon">✨</span> BrightPath
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="mental-health.html">Mental Health</a></li>
+                    <li class="nav-item"><a class="nav-link" href="jobs.html">Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="training.html">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accessibility.html">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-gradient py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-primary mb-2">Mental Health Support</h1>
+            <p class="lead text-muted">Assess your wellness, read articles, and chat with our wellness assistant</p>
+        </div>
+    </section>
+
+    <!-- Mental Health Test Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="h2 fw-bold mb-5 text-primary">Quick Mental Health Check-In</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card border-0 shadow-sm rounded-4 p-5">
+                        <div class="test-container">
+                            <label class="form-label fw-600 mb-4">How are you feeling today?</label>
+                            <div class="slider-wrapper mb-4">
+                                <input type="range" min="1" max="10" value="5" class="form-range" id="moodSlider" style="height: 8px;">
+                                <div class="d-flex justify-content-between mt-3 small text-muted">
+                                    <span>Very Low</span>
+                                    <span id="sliderValue" class="fw-bold text-primary">5</span>
+                                    <span>Very High</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-lg w-100 rounded-pill mt-4" onclick="calculateMentalScore()">
+                                Get Assessment
+                            </button>
+                            <div id="resultCard" class="mt-5 p-4 rounded-4 bg-gradient-mint" style="display:none;">
+                                <h4 class="fw-bold mb-3 text-primary">Your Assessment Result</h4>
+                                <div id="resultContent"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="h2 fw-bold mb-5 text-primary">Wellness Articles</h2>
+            
+            <!-- Filter Buttons -->
+            <div class="mb-5">
+                <button class="btn btn-outline-primary rounded-pill me-2 mb-2 filter-btn active" onclick="filterArticles('all')">All</button>
+                <button class="btn btn-outline-primary rounded-pill me-2 mb-2 filter-btn" onclick="filterArticles('stress')">Stress Management</button>
+                <button class="btn btn-outline-primary rounded-pill me-2 mb-2 filter-btn" onclick="filterArticles('motivation')">Motivation</button>
+                <button class="btn btn-outline-primary rounded-pill mb-2 filter-btn" onclick="filterArticles('coping')">Coping Skills</button>
+            </div>
+
+            <!-- Articles Grid -->
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 article-item" data-category="stress">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                        <div class="card-body p-4">
+                            <span class="badge bg-warning mb-3">Stress</span>
+                            <h5 class="card-title fw-600 mb-3">Managing Work Stress Effectively</h5>
+                            <p class="card-text text-muted small mb-4">Learn practical techniques to manage stress and maintain your mental well-being.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">5 min read</small>
+                                <a href="#" class="text-primary fw-600 small">Read →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 article-item" data-category="motivation">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                        <div class="card-body p-4">
+                            <span class="badge bg-success mb-3">Motivation</span>
+                            <h5 class="card-title fw-600 mb-3">Building Resilience</h5>
+                            <p class="card-text text-muted small mb-4">Discover strategies to build mental resilience and overcome obstacles.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">7 min read</small>
+                                <a href="#" class="text-primary fw-600 small">Read →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 article-item" data-category="coping">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                        <div class="card-body p-4">
+                            <span class="badge bg-info mb-3">Coping</span>
+                            <h5 class="card-title fw-600 mb-3">Mindfulness Techniques</h5>
+                            <p class="card-text text-muted small mb-4">Master simple mindfulness practices for daily life.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">6 min read</small>
+                                <a href="#" class="text-primary fw-600 small">Read →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 article-item" data-category="stress">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                        <div class="card-body p-4">
+                            <span class="badge bg-warning mb-3">Stress</span>
+                            <h5 class="card-title fw-600 mb-3">The Power of Sleep</h5>
+                            <p class="card-text text-muted small mb-4">Understanding quality sleep's role in mental health.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">5 min read</small>
+                                <a href="#" class="text-primary fw-600 small">Read →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 article-item" data-category="motivation">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                        <div class="card-body p-4">
+                            <span class="badge bg-success mb-3">Motivation</span>
+                            <h5 class="card-title fw-600 mb-3">Goal Setting for Growth</h5>
+                            <p class="card-text text-muted small mb-4">Set meaningful goals aligned with your values.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">6 min read</small>
+                                <a href="#" class="text-primary fw-600 small">Read →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 article-item" data-category="coping">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                        <div class="card-body p-4">
+                            <span class="badge bg-info mb-3">Coping</span>
+                            <h5 class="card-title fw-600 mb-3">Social Connection</h5>
+                            <p class="card-text text-muted small mb-4">Explore the importance of relationships in wellness.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">7 min read</small>
+                                <a href="#" class="text-primary fw-600 small">Read →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="h2 fw-bold mb-5 text-primary">Chat with Our Wellness Assistant</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="min-height: 500px;">
+                        <div class="chatbot-container d-flex flex-column h-100">
+                            <div class="chat-messages p-4 flex-grow-1 overflow-auto" id="chatMessages" style="background: linear-gradient(135deg, rgba(104, 199, 255, 0.05) 0%, rgba(214, 255, 246, 0.1) 100%);">
+                                <div class="message-group mb-4">
+                                    <div class="message bot-message">
+                                        <p class="mb-0">Hi there! 👋 I'm BrightBot, your wellness assistant. How can I help you today?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area p-4 border-top">
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-lg rounded-start-4 border-0" id="chatInput" placeholder="Type your message..." style="background: #f8f9fa;">
+                                    <button class="btn btn-primary rounded-end-4" onclick="sendMessage()">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="row g-5 mb-5">
+                <!-- Brand & Mission -->
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">✨ BrightPath</h5>
+                    <p class="text-muted small mb-3">Memberdayakan kesehatan mental dan membuka peluang karir inklusif untuk semua orang.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Mental Health Resources -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">💙 Kesehatan Mental</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Wellness Check-in</a></li>
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Artikel & Tips</a></li>
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Chat Bot Wellness</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Support Groups</a></li>
+                    </ul>
+                </div>
+
+                <!-- Career & Opportunities -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">💼 Karir Inklusif</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="jobs.html" class="text-muted text-decoration-none small">Lowongan Kerja</a></li>
+                        <li><a href="training.html" class="text-muted text-decoration-none small">Training & Skills</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Mentorship</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Resume Builder</a></li>
+                    </ul>
+                </div>
+
+                <!-- Community & Support -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">🤝 Komunitas</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Forum Diskusi</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Success Stories</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Find Mentor</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Events & Webinars</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company & Support -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">ℹ️ Tentang Kami</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none small">Tentang BrightPath</a></li>
+                        <li><a href="accessibility.html" class="text-muted text-decoration-none small">Aksesibilitas</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Kontak Kami</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="bg-secondary">
+
+            <!-- Support Section -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-heart-pulse text-danger me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">Dukungan 24/7</h6>
+                            <p class="text-muted small mb-0">Kami siap membantu Anda kapan saja melalui chat, email, atau phone support.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-shield-check text-success me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">Data Aman & Privat</h6>
+                            <p class="text-muted small mb-0">Data kesehatan mental Anda dilindungi dengan enkripsi tingkat enterprise.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-universal-access text-info me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">100% Accessible</h6>
+                            <p class="text-muted small mb-0">Platform kami dirancang untuk semua orang dengan dukungan aksesibilitas penuh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="bg-secondary">
+
+            <!-- Legal & Bottom Info -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted small mb-0">&copy; 2025 BrightPath. Dibuat dengan 💙 untuk semua orang.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#" class="text-muted text-decoration-none small me-3">Kebijakan Privasi</a>
+                    <a href="#" class="text-muted text-decoration-none small me-3">Syarat Layanan</a>
+                    <a href="#" class="text-muted text-decoration-none small">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

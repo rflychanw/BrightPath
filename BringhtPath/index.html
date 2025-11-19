@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightPath - Mental Health & Inclusive Careers</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-5" href="index.html">
+                <span class="brand-icon">✨</span> BrightPath
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mental-health.html">Mental Health</a></li>
+                    <li class="nav-item"><a class="nav-link" href="jobs.html">Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="training.html">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accessibility.html">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">BrightPath</h1>
+            <p class="hero-subtitle">Your Journey to Well-Being & Inclusive Careers</p>
+            <p class="hero-tagline">Empowering your mental strength while opening inclusive job opportunities</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="scrollToSection('#mental-health')">Cek Kondisi Mental</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('#jobs')">Cari Lowongan Difabel</button>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <svg class="hero-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Calming illustration -->
+                <circle cx="200" cy="200" r="150" fill="#D6FFF6" opacity="0.3"/>
+                <circle cx="200" cy="200" r="100" fill="#68C7FF" opacity="0.2"/>
+                <path d="M 100 250 Q 150 200 200 210 Q 250 220 300 250" stroke="#0059A8" stroke-width="3" fill="none"/>
+                <circle cx="80" cy="150" r="25" fill="#FACC15" opacity="0.6"/>
+                <circle cx="320" cy="130" r="20" fill="#4ADE80" opacity="0.6"/>
+                <path d="M 200 100 L 180 150 L 220 150 Z" fill="#0059A8" opacity="0.4"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Two Pillars Section -->
+    <section class="pillars">
+        <h2>Our Two Pillars of Support</h2>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon">🧠</div>
+                <h3>Mental Health Support</h3>
+                <p>Self-assessment tools, expert articles, and consultation with qualified professionals to support your mental wellness journey.</p>
+                <ul class="features-list">
+                    <li>✓ Mental Health Tests</li>
+                    <li>✓ Educational Articles</li>
+                    <li>✓ Smart Chatbot</li>
+                    <li>✓ Professional Consultation</li>
+                </ul>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">💼</div>
+                <h3>Inclusive Job Portal</h3>
+                <p>Discover career opportunities specifically designed for people with disabilities. Find companies that value diversity and inclusion.</p>
+                <ul class="features-list">
+                    <li>✓ Curated Job Listings</li>
+                    <li>✓ Accessibility Support</li>
+                    <li>✓ Inclusive Companies</li>
+                    <li>✓ Skill Training</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Statistics -->
+    <section class="impact">
+        <h2>Our Impact</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>45K+</h3>
+                <p>Users Empowered</p>
+            </div>
+            <div class="stat-card">
+                <h3>2.3K+</h3>
+                <p>Job Opportunities</p>
+            </div>
+            <div class="stat-card">
+                <h3>850+</h3>
+                <p>Companies Partnered</p>
+            </div>
+            <div class="stat-card">
+                <h3>98%</h3>
+                <p>User Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mental Health Section -->
+    <section id="mental-health" class="mental-health">
+        <h2>Mental Health Support</h2>
+
+        <!-- Self-Check Test -->
+        <div class="subsection mental-test">
+            <h3>Quick Mental Health Check-In</h3>
+            <div class="test-container">
+                <div class="test-slider">
+                    <label>How are you feeling today?</label>
+                    <div class="slider-wrapper">
+                        <input type="range" min="1" max="10" value="5" class="slider" id="moodSlider">
+                        <div class="slider-labels">
+                            <span>Very Low</span>
+                            <span id="sliderValue">5</span>
+                            <span>Very High</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="calculateMentalScore()">Get Assessment</button>
+                <div id="resultCard" class="result-card" style="display:none;">
+                    <h4>Your Assessment Result</h4>
+                    <div id="resultContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mental Health Articles -->
+        <div class="subsection articles-section">
+            <h3>Mental Health Articles</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterArticles('all')">All</button>
+                <button class="filter-btn" onclick="filterArticles('stress')">Stress Management</button>
+                <button class="filter-btn" onclick="filterArticles('motivation')">Motivation</button>
+                <button class="filter-btn" onclick="filterArticles('coping')">Coping Skills</button>
+            </div>
+            <div class="articles-grid">
+                <div class="article-card" data-category="stress">
+                    <div class="article-badge stress">Stress</div>
+                    <h4>Managing Work Stress Effectively</h4>
+                    <p>Learn practical techniques to manage stress in the workplace and maintain your mental well-being.</p>
+                    <div class="article-meta">
+                        <span>5 min read</span>
+                        <a href="#" class="read-more">Read →</a>
+                    </div>
+                </div>
+                <div class="article-card" data-category="motivation">
+                    <div class="article-badge motivation">Motivation</div>
+                    <h4>Building Resilience in Challenging Times</h4>
+                    <p>Discover strategies to build mental resilience and overcome obstacles with confidence.</p>
+                    <div class="article-meta">
+                        <span>7 min read</span>
+                        <a href="#" class="read-more">Read →</a>
+                    </div>
+                </div>
+                <div class="article-card" data-category="coping">
+                    <div class="article-badge coping">Coping</div>
+                    <h4>Mindfulness Techniques for Daily Life</h4>
+                    <p>Master simple mindfulness practices that you can incorporate into your daily routine.</p>
+                    <div class="article-meta">
+                        <span>6 min read</span>
+                        <a href="#" class="read-more">Read →</a>
+                    </div>
+                </div>
+                <div class="article-card" data-category="stress">
+                    <div class="article-badge stress">Stress</div>
+                    <h4>The Power of Sleep for Mental Health</h4>
+                    <p>Understanding the crucial role of quality sleep in maintaining mental health and productivity.</p>
+                    <div class="article-meta">
+                        <span>5 min read</span>
+                        <a href="#" class="read-more">Read →</a>
+                    </div>
+                </div>
+                <div class="article-card" data-category="motivation">
+                    <div class="article-badge motivation">Motivation</div>
+                    <h4>Goal Setting for Personal Growth</h4>
+                    <p>Learn how to set meaningful goals that align with your values and aspirations.</p>
+                    <div class="article-meta">
+                        <span>6 min read</span>
+                        <a href="#" class="read-more">Read →</a>
+                    </div>
+                </div>
+                <div class="article-card" data-category="coping">
+                    <div class="article-badge coping">Coping</div>
+                    <h4>Social Connection and Mental Wellness</h4>
+                    <p>Explore the importance of meaningful relationships in supporting your mental health journey.</p>
+                    <div class="article-meta">
+                        <span>7 min read</span>
+                        <a href="#" class="read-more">Read →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Chatbot -->
+        <div class="subsection chatbot-section">
+            <h3>Chat with Our Wellness Assistant</h3>
+            <div class="chatbot">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message assistant-message">
+                        <p>Hi there! 👋 I'm BrightBot, your mental wellness assistant. How can I help you today?</p>
+                    </div>
+                </div>
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Type your message...">
+                    <button class="btn-send" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inclusive Job Portal -->
+    <section id="jobs" class="job-portal">
+        <h2>Inclusive Job Opportunities</h2>
+
+        <!-- Job Filters -->
+        <div class="job-filters">
+            <div class="filter-group">
+                <label>Jenis Disabilitas</label>
+                <select class="filter-select">
+                    <option>All Types</option>
+                    <option>Visual</option>
+                    <option>Hearing</option>
+                    <option>Mobility</option>
+                    <option>Cognitive</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Work Type</label>
+                <select class="filter-select">
+                    <option>All</option>
+                    <option>Remote</option>
+                    <option>On-Site</option>
+                    <option>Hybrid</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Sort By</label>
+                <select class="filter-select">
+                    <option>Newest</option>
+                    <option>Most Relevant</option>
+                    <option>Salary: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Job Listings -->
+        <div class="jobs-grid">
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-icon">💻</div>
+                    <div class="job-info">
+                        <h4>UX/UI Designer</h4>
+                        <p class="company-name">TechFlow Inc.</p>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <span class="job-badge remote">Remote</span>
+                    <span class="job-badge accessibility">♿ Accessible</span>
+                </div>
+                <p class="job-description">Create beautiful and inclusive digital experiences. We welcome all abilities.</p>
+                <div class="job-footer">
+                    <span class="salary">$80K - $120K</span>
+                    <a href="#" class="btn btn-sm">View Details</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-icon">📊</div>
+                    <div class="job-info">
+                        <h4>Data Analyst</h4>
+                        <p class="company-name">DataViz Solutions</p>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <span class="job-badge onsite">On-Site</span>
+                    <span class="job-badge accessibility">♿ Accessible</span>
+                </div>
+                <p class="job-description">Analyze data and create insights. Full accessibility support provided.</p>
+                <div class="job-footer">
+                    <span class="salary">$70K - $100K</span>
+                    <a href="#" class="btn btn-sm">View Details</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-icon">📝</div>
+                    <div class="job-info">
+                        <h4>Content Writer</h4>
+                        <p class="company-name">CreativeHub Media</p>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <span class="job-badge remote">Remote</span>
+                    <span class="job-badge accessibility">♿ Accessible</span>
+                </div>
+                <p class="job-description">Write engaging content for our diverse audience. 100% remote flexibility.</p>
+                <div class="job-footer">
+                    <span class="salary">$60K - $90K</span>
+                    <a href="#" class="btn btn-sm">View Details</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-icon">🎓</div>
+                    <div class="job-info">
+                        <h4>Training Coordinator</h4>
+                        <p class="company-name">Learning Innovations</p>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <span class="job-badge hybrid">Hybrid</span>
+                    <span class="job-badge accessibility">♿ Accessible</span>
+                </div>
+                <p class="job-description">Organize and coordinate training programs. Inclusive workplace culture.</p>
+                <div class="job-footer">
+                    <span class="salary">$55K - $80K</span>
+                    <a href="#" class="btn btn-sm">View Details</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-icon">🤝</div>
+                    <div class="job-info">
+                        <h4>HR Specialist</h4>
+                        <p class="company-name">PeopleFirst Corp</p>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <span class="job-badge onsite">On-Site</span>
+                    <span class="job-badge accessibility">♿ Accessible</span>
+                </div>
+                <p class="job-description">Join our HR team dedicated to building inclusive organizations.</p>
+                <div class="job-footer">
+                    <span class="salary">$65K - $95K</span>
+                    <a href="#" class="btn btn-sm">View Details</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <div class="job-icon">📱</div>
+                    <div class="job-info">
+                        <h4>Mobile Developer</h4>
+                        <p class="company-name">AppXpress</p>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <span class="job-badge remote">Remote</span>
+                    <span class="job-badge accessibility">♿ Accessible</span>
+                </div>
+                <p class="job-description">Develop accessible mobile applications. We support diverse backgrounds.</p>
+                <div class="job-footer">
+                    <span class="salary">$85K - $130K</span>
+                    <a href="#" class="btn btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training & Certificates Section -->
+    <section id="training" class="training">
+        <h2>Skill Training & Certificates</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">💬</div>
+                    <h4>Professional Communication</h4>
+                </div>
+                <p class="course-description">Master effective communication in professional settings.</p>
+                <div class="progress-section">
+                    <label>Progress</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <span class="progress-text">60% Complete</span>
+                </div>
+                <button class="btn btn-sm">Continue Learning</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">🎯</div>
+                    <h4>Leadership Essentials</h4>
+                </div>
+                <p class="course-description">Develop leadership skills for career advancement.</p>
+                <div class="progress-section">
+                    <label>Progress</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <span class="progress-text">100% Complete ✓</span>
+                </div>
+                <button class="btn btn-sm btn-success">View Certificate</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">💡</div>
+                    <h4>Digital Skills Bootcamp</h4>
+                </div>
+                <p class="course-description">Learn essential digital tools and software.</p>
+                <div class="progress-section">
+                    <label>Progress</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 35%"></div>
+                    </div>
+                    <span class="progress-text">35% Complete</span>
+                </div>
+                <button class="btn btn-sm">Start Course</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">🚀</div>
+                    <h4>Career Transition Guide</h4>
+                </div>
+                <p class="course-description">Successfully navigate your career change journey.</p>
+                <div class="progress-section">
+                    <label>Progress</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                    <span class="progress-text">45% Complete</span>
+                </div>
+                <button class="btn btn-sm">Continue Learning</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Page -->
+    <section id="community" class="community">
+        <h2>Community Forum</h2>
+        <p class="community-subtitle">Connect, share, and grow together with our supportive community</p>
+        <div class="community-grid">
+            <div class="community-card">
+                <div class="community-icon">💬</div>
+                <h3>Share Your Story</h3>
+                <p>Connect with others on similar journeys and share your experiences and insights.</p>
+                <button class="btn btn-sm">Start Discussion</button>
+            </div>
+            <div class="community-card">
+                <div class="community-icon">🏆</div>
+                <h3>Success Stories</h3>
+                <p>Be inspired by incredible stories from our community members who achieved their goals.</p>
+                <button class="btn btn-sm">Read Stories</button>
+            </div>
+            <div class="community-card">
+                <div class="community-icon">❓</div>
+                <h3>Ask Questions</h3>
+                <p>Get answers from mentors and community members with relevant experience.</p>
+                <button class="btn btn-sm">Ask Now</button>
+            </div>
+            <div class="community-card">
+                <div class="community-icon">🤝</div>
+                <h3>Find Mentors</h3>
+                <p>Connect with experienced professionals willing to guide your career journey.</p>
+                <button class="btn btn-sm">Browse Mentors</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Dashboard Preview -->
+    <section class="dashboard">
+        <h2>Your Dashboard</h2>
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>Mental Health Progress</h3>
+                <div class="dashboard-chart">
+                    <div class="chart-bar" style="height: 30%;"></div>
+                    <div class="chart-bar" style="height: 45%;"></div>
+                    <div class="chart-bar" style="height: 60%;"></div>
+                    <div class="chart-bar" style="height: 55%;"></div>
+                    <div class="chart-bar" style="height: 70%;"></div>
+                </div>
+                <p class="chart-label">Last 5 assessments - Improving trend 📈</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Saved Jobs</h3>
+                <ul class="saved-list">
+                    <li>✓ UX/UI Designer at TechFlow</li>
+                    <li>✓ Data Analyst at DataViz</li>
+                    <li>✓ Content Writer at CreativeHub</li>
+                </ul>
+                <a href="#" class="view-all">View All Saved Jobs →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Certificates Earned</h3>
+                <div class="certificate-preview">
+                    <div class="certificate">🎖️ Leadership Essentials</div>
+                </div>
+                <a href="#" class="view-all">View All Certificates →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Recent Activity</h3>
+                <ul class="activity-list">
+                    <li>Completed mental health assessment</li>
+                    <li>Viewed 3 job listings</li>
+                    <li>Read 2 wellness articles</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessibility Center
+    <section id="accessibility" class="accessibility-center">
+        <h2>Accessibility Settings</h2>
+        <div class="accessibility-settings">
+            <div class="setting-item">
+                <div class="setting-label">
+                    <span class="setting-icon">◑</span>
+                    <span>High Contrast Mode</span>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="highContrast" onchange="toggleHighContrast()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-label">
+                    <span class="setting-icon">A</span>
+                    <span>Larger Font Size</span>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="largeFont" onchange="toggleLargeFont()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-label">
+                    <span class="setting-icon">🔊</span>
+                    <span>Text-to-Speech</span>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="textToSpeech" onchange="toggleTextToSpeech()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-label">
+                    <span class="setting-icon">↔️</span>
+                    <span>Reduce Motion</span>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="reduceMotion" onchange="toggleReduceMotion()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2>What Our Users Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"BrightPath changed my life. I found both mental support and my dream job. Incredible platform!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JT</div>
+                    <div>
+                        <p class="author-name">Jamal Thompson</p>
+                        <p class="author-role">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"The mental health resources are so helpful. Finally, a platform that truly understands my needs."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SK</div>
+                    <div>
+                        <p class="author-name">Sophia Kim</p>
+                        <p class="author-role">Data Analyst</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"The accessibility features are top-notch. BrightPath truly walks the talk on inclusion."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MS</div>
+                    <div>
+                        <p class="author-name">Marcus Singh</p>
+                        <p class="author-role">Content Writer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About BrightPath</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Our Mission</h3>
+                <p>We believe that everyone deserves access to mental health support and meaningful career opportunities. BrightPath was founded to break barriers and create an inclusive digital ecosystem where people with disabilities can thrive mentally and professionally.</p>
+                <h3>Our Values</h3>
+                <ul class="values-list">
+                    <li><strong>Inclusivity:</strong> We design for everyone, with everyone.</li>
+                    <li><strong>Empathy:</strong> We understand your challenges and celebrate your victories.</li>
+                    <li><strong>Impact:</strong> We measure success by the lives we help transform.</li>
+                    <li><strong>Innovation:</strong> We continuously improve to serve you better.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Help Center -->
+    <section class="contact">
+        <h2>Get in Touch</h2>
+        <div class="contact-container">
+            <div class="contact-form">
+                <h3>Contact Us</h3>
+                <form onsubmit="handleContactSubmit(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+
+            <div class="faq-section">
+                <h3>Frequently Asked Questions</h3>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How do I start using BrightPath?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="display:none;">
+                        <p>Sign up for free, complete a profile, and start exploring mental health resources or job listings right away!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Is my mental health data secure?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="display:none;">
+                        <p>Yes, we use enterprise-grade encryption and comply with all privacy regulations including GDPR and HIPAA.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Can I get professional mental health consultation?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="display:none;">
+                        <p>Yes! You can book consultations with licensed mental health professionals through our platform.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How do job applications work?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="display:none;">
+                        <p>Browse jobs, click apply, and track your applications from your dashboard. Companies will reach out directly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="row g-5 mb-5">
+                <!-- Brand & Mission -->
+                <div class="col-md-3">
+                    <h5 class="fw-bold mb-3">✨ BrightPath</h5>
+                    <p class="text-muted small mb-3">Memberdayakan kesehatan mental dan membuka peluang karir inklusif untuk semua orang.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Mental Health Resources -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">💙 Kesehatan Mental</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Wellness Check-in</a></li>
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Artikel & Tips</a></li>
+                        <li><a href="mental-health.html" class="text-muted text-decoration-none small">Chat Bot Wellness</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Support Groups</a></li>
+                    </ul>
+                </div>
+
+                <!-- Career & Opportunities -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">💼 Karir Inklusif</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="jobs.html" class="text-muted text-decoration-none small">Lowongan Kerja</a></li>
+                        <li><a href="training.html" class="text-muted text-decoration-none small">Training & Skills</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Mentorship</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Resume Builder</a></li>
+                    </ul>
+                </div>
+
+                <!-- Community & Support -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">🤝 Komunitas</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Forum Diskusi</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Success Stories</a></li>
+                        <li><a href="community.html" class="text-muted text-decoration-none small">Find Mentor</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Events & Webinars</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company & Support -->
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">ℹ️ Tentang Kami</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none small">Tentang BrightPath</a></li>
+                        <li><a href="accessibility.html" class="text-muted text-decoration-none small">Aksesibilitas</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Kontak Kami</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none small">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="bg-secondary">
+
+            <!-- Support Section -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-heart-pulse text-danger me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">Dukungan 24/7</h6>
+                            <p class="text-muted small mb-0">Kami siap membantu Anda kapan saja melalui chat, email, atau phone support.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-shield-check text-success me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">Data Aman & Privat</h6>
+                            <p class="text-muted small mb-0">Data kesehatan mental Anda dilindungi dengan enkripsi tingkat enterprise.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-universal-access text-info me-3 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 small">100% Accessible</h6>
+                            <p class="text-muted small mb-0">Platform kami dirancang untuk semua orang dengan dukungan aksesibilitas penuh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="bg-secondary">
+
+            <!-- Legal & Bottom Info -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted small mb-0">&copy; 2025 BrightPath. Dibuat dengan 💙 untuk semua orang.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#" class="text-muted text-decoration-none small me-3">Kebijakan Privasi</a>
+                    <a href="#" class="text-muted text-decoration-none small me-3">Syarat Layanan</a>
+                    <a href="#" class="text-muted text-decoration-none small">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
